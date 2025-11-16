@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Modal RAG Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>🤖 Multi-Modal RAG Chatbot</h1>
+                <p class="header-subtitle">Ask questions about your documents with AI</p>
+            </div>
+            <div class="header-status" id="appStatus">Initializing...</div>
+        </header>
+
+        <div class="app-body">
+            <!-- Sidebar -->
+            <aside class="app-sidebar">
+                <div class="sidebar-section">
+                    <h3>📁 Documents</h3>
+                    <div class="doc-upload">
+                        <label for="fileInput" class="upload-label">
+                            <span>📤 Upload Document</span>
+                        </label>
+                        <input type="file" id="fileInput" class="file-input" accept=".pdf,.docx,.xlsx,.txt">
+                    </div>
+                    <div id="documentsList" class="documents-list">
+                        <p class="placeholder">No documents yet</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>💬 Chat History</h3>
+                    <button id="clearHistoryBtn" class="btn-secondary">Clear History</button>
+                    <div id="chatHistoryPanel" class="chat-history-panel">
+                        <p class="placeholder">No messages yet</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>⚙️ Settings</h3>
+                    <label class="setting-label">
+                        <input type="checkbox" id="enableTTS" checked>
+                        <span>Enable Text-to-Speech</span>
+                    </label>
+                    <label class="setting-label">
+                        <input type="checkbox" id="autoPlay" checked>
+                        <span>Auto-play Audio</span>
+                    </label>
+                    <label class="setting-label">
+                        <input type="checkbox" id="speedMode" checked>
+                        <span>⚡ Speed Mode (faster responses)</span>
+                    </label>
+                    <p class="setting-hint" style="font-size: 11px; color: #7f8c8d; margin-top: 8px;">Speed Mode disables reranking for 2-3x faster retrieval.</p>
+                </div>
+            </aside>
+
+            <!-- Main Chat Area -->
+            <main class="app-main">
+                <!-- Messages Area -->
+                <div class="messages-container" id="messagesContainer">
+                    <div class="message message-system">
+                        <div class="message-content">
+                            <p>👋 Welcome to the RAG Chatbot! Upload documents and ask questions. I'll retrieve relevant information and provide answers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <!-- Retrieval Info -->
+                    <div class="retrieval-info" id="retrievalInfo" style="display: none;">
+                        <h4>📚 Retrieved Context</h4>
+                        <div id="retrievalList"></div>
+                        <button class="btn-secondary btn-small" id="closeRetrievalBtn">Close</button>
+                    </div>
+
+                    <!-- Input Form -->
+                    <form class="input-form" id="chatForm">
+                        <div class="input-group">
+                            <textarea id="messageInput" class="message-input" placeholder="Type your question... or use the mic button to speak!" rows="2"></textarea>
+                            <div class="input-buttons">
+                                <button type="button" id="micButton" class="btn-icon btn-mic" title="Click to speak (Web Speech API)">🎤</button>
+                                <button type="button" id="retrieveButton" class="btn-icon btn-retrieve" title="Show context sources">📑</button>
+                                <button type="submit" class="btn-primary btn-send">Send ➜</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Status Messages -->
+                    <div id="statusMessage" class="status-message"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Audio Player (hidden) -->
+    <audio id="audioPlayer" style="display: none;"></audio>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
